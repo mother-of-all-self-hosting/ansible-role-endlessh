@@ -22,6 +22,8 @@
     - { "old": "endlessh_container_extra_arguments_custom", "new": "endlessh_process_extra_arguments_custom" }
     - { "old": "endlessh_container_extra_arguments_auto", "new": "endlessh_process_extra_arguments_auto" }
     - { "old": "endlessh_container_image_force_pull", "new": "<removed> (the new community.docker.docker_image_pull module handles this natively)" }
+    - { "old": "endlessh_http_header_xss_protection", "new": "<removed> (deprecated; use endlessh_http_header_content_security_policy instead)" }
+    - { "old": "endlessh_floc_optout_enabled", "new": "<removed> (FLoC opt-out setting is obsolete)" }
 
 - name: (Deprecation) Catch and report renamed settings
   ansible.builtin.fail:

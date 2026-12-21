@@ -116,7 +116,6 @@ endlessh_container_labels_traefik_metrics_additional_response_headers: "{{ endle
 endlessh_container_labels_traefik_metrics_additional_response_headers_auto: |
   {{
     {}
-    | combine ({'X-XSS-Protection': endlessh_http_header_xss_protection} if endlessh_http_header_xss_protection else {})
     | combine ({'X-Content-Type-Options': endlessh_http_header_content_type_options} if endlessh_http_header_content_type_options else {})
     | combine ({'Content-Security-Policy': endlessh_http_header_content_security_policy} if endlessh_http_header_content_security_policy else {})
     | combine ({'Permissions-Policy': endlessh_http_header_permissions_policy} if endlessh_http_header_permissions_policy else {})
@@ -145,14 +144,6 @@ endlessh_process_extra_arguments_auto:
   - "{{ '-proxy_protocol_enabled' if endlessh_container_labels_traefik_tcp_enabled and endlessh_container_labels_traefik_tcp_loadbalancer_serverstransport != '' }}"
 endlessh_process_extra_arguments_custom: []
 
-# Specifies the value of the `X-XSS-Protection` header
-# Stops pages from loading when they detect reflected cross-site scripting (XSS) attacks.
-#
-# Learn more about it is here:
-# - https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-XSS-Protection
-# - https://portswigger.net/web-security/cross-site-scripting/reflected
-endlessh_http_header_xss_protection: "1; mode=block"
-
 # Specifies the value of the `X-Content-Type-Options` header.
 # See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options
 endlessh_http_header_content_type_options: nosniff
@@ -163,22 +154,11 @@ endlessh_http_header_content_security_policy: frame-ancestors 'self'
 
 # Specifies the value of the `Permissions-Policy` header.
 # See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy
-endlessh_http_header_permissions_policy: "{{ 'interest-cohort=()' if endlessh_floc_optout_enabled else '' }}"
+endlessh_http_header_permissions_policy: ""
 
 # Specifies the value of the `Strict-Transport-Security` header.
 # See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security
 endlessh_http_header_strict_transport_security: "max-age=31536000; includeSubDomains{{ '; preload' if endlessh_hsts_preload_enabled else '' }}"
-
-# Controls whether to Endlessh a "Permissions-Policy interest-cohort=();" header along with all responses
-#
-# Learn more about what it is here:
-# - https://www.eff.org/deeplinks/2021/03/googles-floc-terrible-idea
-# - https://paramdeo.com/blog/opting-your-website-out-of-googles-floc-network
-# - https://amifloced.org/
-#
-# Of course, a better solution is to just stop using browsers (like Chrome), which participate in such tracking practices.
-# See: `endlessh_http_header_permissions_policy`
-endlessh_floc_optout_enabled: true
 
 # Controls if HSTS preloading is enabled
 #
