@@ -13,7 +13,7 @@
   when: "lookup('ansible.builtin.varnames', ('^' + item.old + '$'), wantlist=True) | length > 0"
   with_items:
     - { "old": "endlessh_server_http_listen_port", "new": "endlessh_container_http_port" }
-    - { "old": "endlessh_container_host_bind_port", "new": "endlessh_container_http_host_bind_port" }
+    - { "old": "endlessh_container_host_bind_port", "new": "endlessh_container_ssh_host_bind_port" }
     - { "old": "endlessh_http_header_content_permission_policy", "new": "endlessh_http_header_permissions_policy" }
     - { "old": "endlessh_container_labels_middleware_basic_auth_enabled", "new": "endlessh_container_labels_traefik_metrics_middleware_basic_auth_enabled" }
     - { "old": "endlessh_container_labels_middleware_basic_auth_users", "new": "endlessh_container_labels_traefik_metrics_middleware_basic_auth_users" }
